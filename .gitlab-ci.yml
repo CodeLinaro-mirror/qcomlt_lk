@@ -2,6 +2,7 @@ variables:
   LK_GCC_GIT: 'https://git.codelinaro.org/clo/la/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8.git'
   LK_GCC_REL: 'caf_migration/LA.BR.1.1.3.c4'
   QCOM_SIGNLK_GIT: 'https://git.codelinaro.org/linaro/qcomlt/signlk.git'
+  RESCUE_PROJECT: "linaro/qcomlt/rescue"
 
 build:
   image: debian:stable
@@ -19,3 +20,11 @@ build:
     - cp LICENSE out
     - ./signlk/signlk.sh -i=./build-msm8916/emmc_appsboot.mbn -o=./out/emmc_appsboot.mbn -d
     - echo ${CI_COMMIT_SHA} > out/commit
+
+trigger_rescue:
+  stage: .post
+  variables:
+    TRIGGER_BOARD: "dragonboard410c"
+  trigger:
+    project: ${RESCUE_PROJECT}
+    strategy: depend
