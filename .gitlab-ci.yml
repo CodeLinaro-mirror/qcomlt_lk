@@ -29,4 +29,3 @@ trigger_rescue:
     TRIGGER_BOARD: "dragonboard410c"
   trigger:
     project: ${RESCUE_PROJECT}
-    strategy: depend
